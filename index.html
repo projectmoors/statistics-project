@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Ratings: Kazakhstan vs Russia — Statistics Project</title>
+<meta name="description" content="Research project in mathematical statistics: 150 observations from an online competitive platform.">
+<style>
+:root{--bg:#f6f7f9;--surface:#ffffff;--text:#191919;--muted:#666666;--line:#e3e5e9;--s1:#257de0;--s2:#f47230;--accent:#1757ac;--good:#0b7a1c}
+@media (prefers-color-scheme:dark){:root{--bg:#101010;--surface:#191919;--text:#efefef;--muted:#9c9c9c;--line:#333333;--s1:#338ced;--s2:#e76624;--accent:#84b9f3;--good:#0aac23}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:0 16px 64px}
+header.hero{padding:56px 0 24px}
+.kicker{color:var(--muted);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:26px;margin:56px 0 8px;line-height:1.25}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:8px 0}
+.lead{font-size:19px;color:var(--muted);max-width:720px}
+.byline{color:var(--muted);font-size:15px;margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0 0}
+.tile,.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tile b{display:block;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{margin:16px 0}
+.note{color:var(--muted);font-size:14px}
+.q{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.q i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--surface);font-style:normal;font-weight:700;display:grid;place-items:center;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--muted);font-size:12px}
+.chart .lab{fill:var(--text);font-size:12.5px;font-weight:600}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:6px 0 2px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+.tip{position:absolute;pointer-events:none;background:var(--text);color:var(--surface);padding:6px 9px;border-radius:6px;font-size:13px;line-height:1.35;white-space:nowrap;opacity:0;transform:translate(-50%,-115%);transition:opacity .1s;z-index:5}
+.verdict{display:inline-block;border:1px solid var(--good);color:var(--good);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.formula{font-family:Cambria,"Times New Roman",serif;font-size:17px;background:var(--bg);border-radius:8px;padding:10px 12px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.steps div{background:var(--bg);border-radius:8px;padding:10px 12px}
+.steps b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.steps span{color:var(--muted);font-size:13px}
+a{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--surface);text-decoration:none;border-radius:8px;padding:10px 16px;font-weight:600;margin:6px 8px 0 0}
+details summary{cursor:pointer;font-weight:600}
+ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0}
+footer{color:var(--muted);font-size:14px;margin-top:56px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="kicker">Research project · Theory of Probability and Mathematical Statistics</div>
+  <h1>Are users from Kazakhstan rated higher than users from Russia?</h1>
+  <p class="lead">A statistical study of 150 users of an online competitive platform: descriptive statistics, confidence intervals, a two-sample test, a chi-square test and correlation.</p>
+  <p class="byline">Alibek Makhambet · Narxoz University · Lecturer: Dr. Abdullah Almas · December 2026</p>
+  <div class="tiles">
+    <div class="tile"><b>150</b><span>observations (75 + 75)</span></div>
+    <div class="tile"><b>+3.52</b><span>points: Kazakhstan above Russia, on average</span></div>
+    <div class="tile"><b>p = 0.004</b><span>the difference is statistically significant</span></div>
+    <div class="tile"><b>r = 0.36</b><span>fights won and rating: weak positive link</span></div>
+  </div>
+</header>
+
+<h2>1. What is studied</h2>
+<p>The platform works like an online chess club. Users from different countries play one-to-one fights, pass skill tests held by referees and receive <b>rating points</b>. More points means a stronger player, like a higher rating in chess. I help to run this platform, so the data come from its own records.</p>
+<div class="card">
+  <div class="q"><i>1</i><div>Is the mean rating of users from Kazakhstan different from the mean rating of users from Russia?</div></div>
+  <div class="q"><i>2</i><div>Does the level of a user (Beginner, Intermediate, Advanced) depend on the country?</div></div>
+  <div class="q"><i>3</i><div>Is the number of fights a user has won related to the rating?</div></div>
+</div>
+
+<h2>2. Data and method</h2>
+<div class="grid2">
+  <div class="card"><h3>Source</h3><p>Secondary data from the platform records on 2 December 2026: the public ranking (country, rating points) and the statistics of fights (won and lost). No data were invented or changed. User names are replaced by codes P001–P150.</p></div>
+  <div class="card"><h3>Population and sample</h3><p>Population: 796 users from Kazakhstan (116) or Russia (680) with at least 1 rating point and at least 10 fights. Sample: stratified random sample, 75 users from each country, fixed random seed 2026.</p></div>
+</div>
+<div class="card scroll">
+<table>
+<tr><th>Variable</th><th class="l">Type</th><th class="l">Description</th></tr>
+<tr><td>Country</td><td class="l">Qualitative, nominal</td><td class="l">Kazakhstan or Russia</td></tr>
+<tr><td>Rating points</td><td class="l">Quantitative, discrete</td><td class="l">Total points for the passed skill tests</td></tr>
+<tr><td>Level</td><td class="l">Qualitative, ordinal</td><td class="l">Beginner, Intermediate or Advanced: best skill class reached</td></tr>
+<tr><td>Fights won / lost</td><td class="l">Quantitative, discrete</td><td class="l">Fights in the open arena won or lost by the user</td></tr>
+<tr><td>Win share, %</td><td class="l">Quantitative, continuous</td><td class="l">Won / (won + lost) × 100</td></tr>
+</table>
+</div>
+
+<h2>3. Descriptive statistics</h2>
+<div class="card">
+  <h3>Most users have a low rating; a few have a very high one</h3>
+  <p class="note">Number of users in each class of rating points, n = 150. Mean 9.24, median 6: the distribution is skewed to the right.</p>
+  <div class="chart" id="hist"></div>
+</div>
+<div class="card scroll">
+<table>
+<tr><th>Rating points</th><th>n</th><th>Mean</th><th>Median</th><th>St. dev.</th><th>Variance</th><th>Min</th><th>Max</th></tr>
+<tr><td>All users</td><td>150</td><td>9.24</td><td>6</td><td>7.55</td><td>56.92</td><td>1</td><td>39</td></tr>
+<tr><td>Kazakhstan</td><td>75</td><td>11.00</td><td>9</td><td>8.08</td><td>65.27</td><td>1</td><td>39</td></tr>
+<tr><td>Russia</td><td>75</td><td>7.48</td><td>6</td><td>6.56</td><td>43.06</td><td>1</td><td>34</td></tr>
+</table>
+</div>
+<div class="card">
+  <h3>Kazakhstan: higher on average and more spread out</h3>
+  <p class="note">Each dot is one user. The dark mark is the sample mean with its 95% confidence interval.</p>
+  <div class="chart" id="strip"></div>
+</div>
+
+<h2>4. Confidence intervals</h2>
+<div class="card">
+  <h3>Mean rating, 95% confidence</h3>
+  <div class="formula">x̄ ± t · s / √n,  n = 75,  t(0.025; 74) = 1.993</div>
+  <div class="scroll"><table>
+  <tr><th>Country</th><th>Mean</th><th>St. dev.</th><th>Margin of error</th><th>95% interval</th><th>True mean of population</th></tr>
+  <tr><td>Kazakhstan</td><td>11.00</td><td>8.08</td><td>1.86</td><td>(9.14; 12.86)</td><td>11.71</td></tr>
+  <tr><td>Russia</td><td>7.48</td><td>6.56</td><td>1.51</td><td>(5.97; 8.99)</td><td>6.62</td></tr>
+  </table></div>
+  <p>The whole population is known in this study, so the intervals can be checked: both true means lie inside their intervals.</p>
+</div>
+<div class="card">
+  <h3>Proportion of Advanced users, 95% confidence</h3>
+  <div class="formula">p̂ ± 1.96 · √( p̂ (1 − p̂) / n )</div>
+  <div class="scroll"><table>
+  <tr><th>Country</th><th>Advanced users</th><th>p̂</th><th>95% interval</th></tr>
+  <tr><td>Kazakhstan</td><td>48 of 75</td><td>0.640</td><td>(0.531; 0.749)</td></tr>
+  <tr><td>Russia</td><td>36 of 75</td><td>0.480</td><td>(0.367; 0.593)</td></tr>
+  </table></div>
+</div>
+
+<h2>5. Test for two means</h2>
+<div class="card">
+  <h3>H₀: μ₁ = μ₂ &nbsp;·&nbsp; H₁: μ₁ ≠ μ₂ &nbsp;·&nbsp; α = 0.05</h3>
+  <p>Two independent large samples, t test with unequal variances.</p>
+  <div class="formula">t = (x̄₁ − x̄₂) / √( s₁²/n₁ + s₂²/n₂ ) = (11.00 − 7.48) / √( 8.08²/75 + 6.56²/75 ) = 3.52 / 1.20 = 2.93</div>
+  <div class="steps">
+    <div><b>2.93</b><span>test statistic t</span></div>
+    <div><b>±1.977</b><span>critical values, df = 142</span></div>
+    <div><b>0.0040</b><span>p-value</span></div>
+    <div><b>(1.14; 5.90)</b><span>95% interval for μ₁ − μ₂</span></div>
+  </div>
+  <p><span class="verdict">Reject H₀</span> &nbsp;|t| is larger than the critical value. The mean ratings are different: users from Kazakhstan have on average 3.52 points more.</p>
+</div>
+
+<h2>6. Chi-square test of independence</h2>
+<div class="card">
+  <h3>H₀: level and country are independent &nbsp;·&nbsp; α = 0.05</h3>
+  <div class="legend"><span style="--c:var(--s1)">Kazakhstan</span><span style="--c:var(--s2)">Russia</span></div>
+  <div class="chart" id="levels"></div>
+  <div class="scroll"><table>
+  <tr><th>Observed (expected)</th><th>Beginner</th><th>Intermediate</th><th>Advanced</th><th>Total</th></tr>
+  <tr><td>Kazakhstan</td><td>3 (8.0)</td><td>24 (25.0)</td><td>48 (42.0)</td><td>75</td></tr>
+  <tr><td>Russia</td><td>13 (8.0)</td><td>26 (25.0)</td><td>36 (42.0)</td><td>75</td></tr>
+  <tr><td>Total</td><td>16</td><td>50</td><td>84</td><td>150</td></tr>
+  </table></div>
+  <div class="formula">χ² = Σ (O − E)² / E = 8.04,  df = (2 − 1)(3 − 1) = 2</div>
+  <div class="steps">
+    <div><b>8.04</b><span>test statistic χ²</span></div>
+    <div><b>5.991</b><span>critical value</span></div>
+    <div><b>0.0179</b><span>p-value</span></div>
+  </div>
+  <p><span class="verdict">Reject H₀</span> &nbsp;The level depends on the country: 64% of users from Kazakhstan are Advanced against 48% from Russia.</p>
+</div>
+
+<h2>7. Correlation</h2>
+<div class="card">
+  <h3>More fights won, slightly higher rating</h3>
+  <p class="note">Each dot is one user. The line is the least-squares line for all 150 users.</p>
+  <div class="legend"><span style="--c:var(--s1)">Kazakhstan</span><span style="--c:var(--s2)">Russia</span></div>
+  <div class="chart" id="scatter"></div>
+  <div class="formula">H₀: ρ = 0,  t = r · √(n − 2) / √(1 − r²),  df = 148,  critical values ±1.976</div>
+  <div class="scroll"><table>
+  <tr><th>Pair of variables</th><th>r</th><th>t</th><th>p-value</th><th>Decision</th></tr>
+  <tr><td>Fights won and rating points</td><td>0.357</td><td>4.64</td><td>&lt; 0.0001</td><td>Reject H₀</td></tr>
+  <tr><td>Win share (%) and rating points</td><td>0.253</td><td>3.18</td><td>0.0018</td><td>Reject H₀</td></tr>
+  </table></div>
+  <p>Both correlations are positive and significant, but weak: r² = 0.13, so only about 13% of the variation in rating is explained by fights won. The rating is given for official skill tests, not for ordinary fights. Fights won is strongly skewed, so the Spearman rank correlation was also calculated: 0.48.</p>
+</div>
+
+<h2>8. Conclusions</h2>
+<div class="card"><ul>
+<li>The rating is skewed to the right: mean 9.24, median 6; 71% of users have 10 points or less.</li>
+<li>The mean rating in Kazakhstan (11.00) is significantly higher than in Russia (7.48): t = 2.93, p = 0.004.</li>
+<li>The level of a user depends on the country: χ² = 8.04, p = 0.018.</li>
+<li>Fights won and rating are positively but weakly correlated: r = 0.36, p &lt; 0.0001.</li>
+</ul></div>
+
+<h2>9. Limitations</h2>
+<div class="card"><ul>
+<li>Secondary data from one platform: the results describe its users only.</li>
+<li>The platform is oriented to Central Asia, so users from Kazakhstan may be more involved. The study shows a difference, not its cause.</li>
+<li>The sample has equal groups, so figures for all 150 users describe the sample, not the whole population, where Russia is the majority.</li>
+<li>Rating points are discrete and not normal; the intervals and the t test rely on the large samples (n = 75) and the central limit theorem.</li>
+<li>About one sixth of ranked users could not be matched with fight statistics by name and were not included.</li>
+</ul></div>
+
+<h2>Data</h2>
+<div class="card">
+  <a class="btn" href="Project_data_and_calculations.xlsx">Download data and calculations (.xlsx)</a>
+  <a class="btn" href="Research_Project_Alibek_Makhambet.docx">Download full report (.docx)</a>
+  <details style="margin-top:16px"><summary>Show all 150 observations</summary><div class="scroll" id="datatable" style="margin-top:10px"></div></details>
+</div>
+<footer>Research study with 150 observations. Calculations: Python (SciPy); data file with Excel check formulas attached.</footer>
+</main>
+
+<script>
+const D = [{"id":"P001","c":"Russia","r":10,"l":"Advanced","w":17,"x":7,"s":70.8},{"id":"P002","c":"Russia","r":18,"l":"Advanced","w":1546,"x":877,"s":63.8},{"id":"P003","c":"Russia","r":5,"l":"Intermediate","w":81,"x":105,"s":43.5},{"id":"P004","c":"Russia","r":6,"l":"Advanced","w":626,"x":689,"s":47.6},{"id":"P005","c":"Russia","r":6,"l":"Advanced","w":660,"x":385,"s":63.2},{"id":"P006","c":"Russia","r":10,"l":"Advanced","w":1186,"x":646,"s":64.7},{"id":"P007","c":"Russia","r":3,"l":"Intermediate","w":1466,"x":4073,"s":26.5},{"id":"P008","c":"Kazakhstan","r":17,"l":"Advanced","w":964,"x":756,"s":56.0},{"id":"P009","c":"Kazakhstan","r":9,"l":"Intermediate","w":184,"x":172,"s":51.7},{"id":"P010","c":"Russia","r":6,"l":"Advanced","w":171,"x":158,"s":52.0},{"id":"P011","c":"Russia","r":6,"l":"Advanced","w":1432,"x":821,"s":63.6},{"id":"P012","c":"Russia","r":4,"l":"Intermediate","w":72,"x":130,"s":35.6},{"id":"P013","c":"Russia","r":4,"l":"Intermediate","w":165,"x":124,"s":57.1},{"id":"P014","c":"Kazakhstan","r":10,"l":"Intermediate","w":6845,"x":4562,"s":60.0},{"id":"P015","c":"Russia","r":10,"l":"Intermediate","w":553,"x":991,"s":35.8},{"id":"P016","c":"Russia","r":6,"l":"Advanced","w":44,"x":11,"s":80.0},{"id":"P017","c":"Kazakhstan","r":24,"l":"Advanced","w":822,"x":340,"s":70.7},{"id":"P018","c":"Kazakhstan","r":12,"l":"Intermediate","w":1442,"x":1451,"s":49.8},{"id":"P019","c":"Russia","r":4,"l":"Intermediate","w":13,"x":10,"s":56.5},{"id":"P020","c":"Kazakhstan","r":4,"l":"Intermediate","w":373,"x":165,"s":69.3},{"id":"P021","c":"Russia","r":1,"l":"Beginner","w":30,"x":26,"s":53.6},{"id":"P022","c":"Russia","r":6,"l":"Advanced","w":348,"x":304,"s":53.4},{"id":"P023","c":"Kazakhstan","r":8,"l":"Intermediate","w":199,"x":127,"s":61.0},{"id":"P024","c":"Russia","r":11,"l":"Advanced","w":208,"x":213,"s":49.4},{"id":"P025","c":"Russia","r":6,"l":"Advanced","w":297,"x":159,"s":65.1},{"id":"P026","c":"Kazakhstan","r":11,"l":"Intermediate","w":370,"x":677,"s":35.3},{"id":"P027","c":"Russia","r":2,"l":"Beginner","w":9,"x":22,"s":29.0},{"id":"P028","c":"Kazakhstan","r":14,"l":"Advanced","w":75,"x":73,"s":50.7},{"id":"P029","c":"Russia","r":6,"l":"Advanced","w":224,"x":198,"s":53.1},{"id":"P030","c":"Kazakhstan","r":11,"l":"Advanced","w":785,"x":1128,"s":41.0},{"id":"P031","c":"Russia","r":23,"l":"Advanced","w":1199,"x":1121,"s":51.7},{"id":"P032","c":"Kazakhstan","r":4,"l":"Intermediate","w":14,"x":14,"s":50.0},{"id":"P033","c":"Kazakhstan","r":6,"l":"Advanced","w":557,"x":270,"s":67.4},{"id":"P034","c":"Kazakhstan","r":10,"l":"Advanced","w":2,"x":17,"s":10.5},{"id":"P035","c":"Russia","r":3,"l":"Intermediate","w":22,"x":20,"s":52.4},{"id":"P036","c":"Russia","r":16,"l":"Advanced","w":1077,"x":415,"s":72.2},{"id":"P037","c":"Russia","r":13,"l":"Intermediate","w":664,"x":411,"s":61.8},{"id":"P038","c":"Russia","r":6,"l":"Advanced","w":9,"x":14,"s":39.1},{"id":"P039","c":"Kazakhstan","r":15,"l":"Advanced","w":104,"x":84,"s":55.3},{"id":"P040","c":"Kazakhstan","r":7,"l":"Advanced","w":67,"x":11,"s":85.9},{"id":"P041","c":"Kazakhstan","r":26,"l":"Advanced","w":1257,"x":831,"s":60.2},{"id":"P042","c":"Russia","r":4,"l":"Intermediate","w":88,"x":81,"s":52.1},{"id":"P043","c":"Russia","r":2,"l":"Beginner","w":16,"x":21,"s":43.2},{"id":"P044","c":"Russia","r":25,"l":"Advanced","w":763,"x":1401,"s":35.3},{"id":"P045","c":"Russia","r":3,"l":"Beginner","w":285,"x":862,"s":24.8},{"id":"P046","c":"Russia","r":3,"l":"Intermediate","w":21,"x":99,"s":17.5},{"id":"P047","c":"Kazakhstan","r":3,"l":"Intermediate","w":1424,"x":1329,"s":51.7},{"id":"P048","c":"Russia","r":4,"l":"Beginner","w":601,"x":151,"s":79.9},{"id":"P049","c":"Kazakhstan","r":39,"l":"Advanced","w":5240,"x":2336,"s":69.2},{"id":"P050","c":"Russia","r":6,"l":"Advanced","w":167,"x":82,"s":67.1},{"id":"P051","c":"Russia","r":4,"l":"Intermediate","w":26,"x":112,"s":18.8},{"id":"P052","c":"Kazakhstan","r":6,"l":"Advanced","w":1762,"x":1098,"s":61.6},{"id":"P053","c":"Russia","r":9,"l":"Advanced","w":1450,"x":553,"s":72.4},{"id":"P054","c":"Russia","r":3,"l":"Intermediate","w":39,"x":40,"s":49.4},{"id":"P055","c":"Russia","r":1,"l":"Beginner","w":14,"x":33,"s":29.8},{"id":"P056","c":"Kazakhstan","r":32,"l":"Advanced","w":34,"x":6,"s":85.0},{"id":"P057","c":"Russia","r":7,"l":"Intermediate","w":19,"x":32,"s":37.3},{"id":"P058","c":"Russia","r":9,"l":"Advanced","w":16,"x":17,"s":48.5},{"id":"P059","c":"Russia","r":7,"l":"Intermediate","w":209,"x":344,"s":37.8},{"id":"P060","c":"Russia","r":2,"l":"Beginner","w":4,"x":49,"s":7.5},{"id":"P061","c":"Russia","r":17,"l":"Advanced","w":108,"x":177,"s":37.9},{"id":"P062","c":"Russia","r":7,"l":"Intermediate","w":34,"x":71,"s":32.4},{"id":"P063","c":"Kazakhstan","r":26,"l":"Advanced","w":1016,"x":990,"s":50.6},{"id":"P064","c":"Kazakhstan","r":7,"l":"Advanced","w":173,"x":99,"s":63.6},{"id":"P065","c":"Kazakhstan","r":8,"l":"Intermediate","w":1338,"x":3007,"s":30.8},{"id":"P066","c":"Kazakhstan","r":7,"l":"Intermediate","w":532,"x":816,"s":39.5},{"id":"P067","c":"Kazakhstan","r":30,"l":"Advanced","w":1016,"x":663,"s":60.5},{"id":"P068","c":"Kazakhstan","r":4,"l":"Intermediate","w":124,"x":119,"s":51.0},{"id":"P069","c":"Kazakhstan","r":9,"l":"Advanced","w":582,"x":498,"s":53.9},{"id":"P070","c":"Kazakhstan","r":12,"l":"Intermediate","w":414,"x":1213,"s":25.4},{"id":"P071","c":"Kazakhstan","r":3,"l":"Intermediate","w":18,"x":16,"s":52.9},{"id":"P072","c":"Kazakhstan","r":4,"l":"Intermediate","w":200,"x":240,"s":45.5},{"id":"P073","c":"Russia","r":12,"l":"Advanced","w":25,"x":19,"s":56.8},{"id":"P074","c":"Russia","r":2,"l":"Beginner","w":4,"x":10,"s":28.6},{"id":"P075","c":"Kazakhstan","r":6,"l":"Advanced","w":1576,"x":890,"s":63.9},{"id":"P076","c":"Kazakhstan","r":22,"l":"Advanced","w":4338,"x":3280,"s":56.9},{"id":"P077","c":"Kazakhstan","r":2,"l":"Beginner","w":41,"x":37,"s":52.6},{"id":"P078","c":"Russia","r":6,"l":"Advanced","w":512,"x":306,"s":62.6},{"id":"P079","c":"Kazakhstan","r":12,"l":"Advanced","w":2067,"x":2859,"s":42.0},{"id":"P080","c":"Kazakhstan","r":16,"l":"Advanced","w":1244,"x":985,"s":55.8},{"id":"P081","c":"Kazakhstan","r":6,"l":"Advanced","w":396,"x":921,"s":30.1},{"id":"P082","c":"Kazakhstan","r":4,"l":"Intermediate","w":109,"x":107,"s":50.5},{"id":"P083","c":"Kazakhstan","r":12,"l":"Advanced","w":125,"x":81,"s":60.7},{"id":"P084","c":"Russia","r":1,"l":"Beginner","w":79,"x":105,"s":42.9},{"id":"P085","c":"Kazakhstan","r":6,"l":"Advanced","w":103,"x":298,"s":25.7},{"id":"P086","c":"Kazakhstan","r":5,"l":"Intermediate","w":75,"x":178,"s":29.6},{"id":"P087","c":"Russia","r":3,"l":"Intermediate","w":8,"x":22,"s":26.7},{"id":"P088","c":"Kazakhstan","r":18,"l":"Advanced","w":1295,"x":768,"s":62.8},{"id":"P089","c":"Kazakhstan","r":4,"l":"Intermediate","w":10,"x":30,"s":25.0},{"id":"P090","c":"Russia","r":6,"l":"Advanced","w":44,"x":12,"s":78.6},{"id":"P091","c":"Russia","r":10,"l":"Advanced","w":441,"x":752,"s":37.0},{"id":"P092","c":"Russia","r":4,"l":"Intermediate","w":13,"x":15,"s":46.4},{"id":"P093","c":"Russia","r":3,"l":"Intermediate","w":169,"x":76,"s":69.0},{"id":"P094","c":"Russia","r":3,"l":"Intermediate","w":11,"x":6,"s":64.7},{"id":"P095","c":"Kazakhstan","r":2,"l":"Beginner","w":219,"x":194,"s":53.0},{"id":"P096","c":"Kazakhstan","r":15,"l":"Advanced","w":126,"x":181,"s":41.0},{"id":"P097","c":"Russia","r":6,"l":"Intermediate","w":909,"x":629,"s":59.1},{"id":"P098","c":"Kazakhstan","r":28,"l":"Advanced","w":1598,"x":842,"s":65.5},{"id":"P099","c":"Russia","r":6,"l":"Advanced","w":84,"x":74,"s":53.2},{"id":"P100","c":"Russia","r":30,"l":"Advanced","w":134,"x":28,"s":82.7},{"id":"P101","c":"Kazakhstan","r":12,"l":"Advanced","w":2113,"x":1948,"s":52.0},{"id":"P102","c":"Russia","r":2,"l":"Beginner","w":22,"x":22,"s":50.0},{"id":"P103","c":"Kazakhstan","r":9,"l":"Advanced","w":63,"x":23,"s":73.3},{"id":"P104","c":"Kazakhstan","r":6,"l":"Advanced","w":3682,"x":4084,"s":47.4},{"id":"P105","c":"Kazakhstan","r":4,"l":"Intermediate","w":281,"x":1107,"s":20.2},{"id":"P106","c":"Russia","r":4,"l":"Intermediate","w":20,"x":22,"s":47.6},{"id":"P107","c":"Kazakhstan","r":6,"l":"Advanced","w":163,"x":112,"s":59.3},{"id":"P108","c":"Russia","r":2,"l":"Beginner","w":9,"x":18,"s":33.3},{"id":"P109","c":"Kazakhstan","r":14,"l":"Advanced","w":33,"x":43,"s":43.4},{"id":"P110","c":"Russia","r":34,"l":"Advanced","w":1084,"x":1048,"s":50.8},{"id":"P111","c":"Kazakhstan","r":1,"l":"Beginner","w":256,"x":2100,"s":10.9},{"id":"P112","c":"Russia","r":20,"l":"Advanced","w":145,"x":222,"s":39.5},{"id":"P113","c":"Kazakhstan","r":16,"l":"Advanced","w":1644,"x":864,"s":65.6},{"id":"P114","c":"Kazakhstan","r":14,"l":"Advanced","w":567,"x":1025,"s":35.6},{"id":"P115","c":"Russia","r":4,"l":"Intermediate","w":166,"x":141,"s":54.1},{"id":"P116","c":"Russia","r":6,"l":"Advanced","w":232,"x":249,"s":48.2},{"id":"P117","c":"Kazakhstan","r":4,"l":"Intermediate","w":470,"x":448,"s":51.2},{"id":"P118","c":"Russia","r":4,"l":"Beginner","w":1929,"x":1176,"s":62.1},{"id":"P119","c":"Kazakhstan","r":12,"l":"Advanced","w":163,"x":91,"s":64.2},{"id":"P120","c":"Kazakhstan","r":10,"l":"Advanced","w":2972,"x":2925,"s":50.4},{"id":"P121","c":"Russia","r":13,"l":"Advanced","w":1413,"x":2200,"s":39.1},{"id":"P122","c":"Kazakhstan","r":4,"l":"Intermediate","w":47,"x":53,"s":47.0},{"id":"P123","c":"Kazakhstan","r":6,"l":"Advanced","w":142,"x":14,"s":91.0},{"id":"P124","c":"Russia","r":6,"l":"Advanced","w":6,"x":5,"s":54.5},{"id":"P125","c":"Kazakhstan","r":9,"l":"Advanced","w":795,"x":794,"s":50.0},{"id":"P126","c":"Kazakhstan","r":22,"l":"Advanced","w":203,"x":253,"s":44.5},{"id":"P127","c":"Kazakhstan","r":4,"l":"Intermediate","w":1756,"x":628,"s":73.7},{"id":"P128","c":"Russia","r":3,"l":"Intermediate","w":14,"x":17,"s":45.2},{"id":"P129","c":"Russia","r":6,"l":"Advanced","w":300,"x":119,"s":71.6},{"id":"P130","c":"Kazakhstan","r":6,"l":"Advanced","w":1093,"x":650,"s":62.7},{"id":"P131","c":"Russia","r":7,"l":"Intermediate","w":50,"x":252,"s":16.6},{"id":"P132","c":"Russia","r":8,"l":"Advanced","w":64,"x":129,"s":33.2},{"id":"P133","c":"Kazakhstan","r":6,"l":"Advanced","w":330,"x":259,"s":56.0},{"id":"P134","c":"Russia","r":19,"l":"Advanced","w":6,"x":5,"s":54.5},{"id":"P135","c":"Kazakhstan","r":20,"l":"Advanced","w":1020,"x":1130,"s":47.4},{"id":"P136","c":"Russia","r":4,"l":"Intermediate","w":13,"x":9,"s":59.1},{"id":"P137","c":"Kazakhstan","r":6,"l":"Intermediate","w":115,"x":117,"s":49.6},{"id":"P138","c":"Kazakhstan","r":13,"l":"Advanced","w":9725,"x":3599,"s":73.0},{"id":"P139","c":"Russia","r":6,"l":"Advanced","w":122,"x":71,"s":63.2},{"id":"P140","c":"Russia","r":1,"l":"Beginner","w":3,"x":11,"s":21.4},{"id":"P141","c":"Kazakhstan","r":6,"l":"Advanced","w":714,"x":265,"s":72.9},{"id":"P142","c":"Kazakhstan","r":16,"l":"Advanced","w":391,"x":297,"s":56.8},{"id":"P143","c":"Russia","r":12,"l":"Advanced","w":582,"x":411,"s":58.6},{"id":"P144","c":"Kazakhstan","r":7,"l":"Advanced","w":72,"x":39,"s":64.9},{"id":"P145","c":"Russia","r":4,"l":"Intermediate","w":276,"x":145,"s":65.6},{"id":"P146","c":"Kazakhstan","r":6,"l":"Advanced","w":178,"x":51,"s":77.7},{"id":"P147","c":"Kazakhstan","r":7,"l":"Intermediate","w":21,"x":26,"s":44.7},{"id":"P148","c":"Kazakhstan","r":3,"l":"Intermediate","w":26,"x":106,"s":19.7},{"id":"P149","c":"Kazakhstan","r":30,"l":"Advanced","w":4625,"x":3457,"s":57.2},{"id":"P150","c":"Kazakhstan","r":10,"l":"Advanced","w":614,"x":628,"s":49.4}];
+const NS='http://www.w3.org/2000/svg';
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function el(n,a={},t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e}
+function mount(id,W,H){const box=document.getElementById(id);box.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img'});box.appendChild(svg);const tip=document.createElement('div');tip.className='tip';box.appendChild(tip);
+  const hover=(node,html)=>{node.addEventListener('pointerenter',()=>{tip.innerHTML=html;const r=node.getBoundingClientRect(),b=box.getBoundingClientRect();tip.style.left=Math.min(Math.max(r.left+r.width/2-b.left,70),b.width-70)+'px';tip.style.top=(r.top-b.top)+'px';tip.style.opacity=1});node.addEventListener('pointerleave',()=>tip.style.opacity=0)};
+  return {svg,hover}}
+function yAxis(svg,ticks,y,x0,x1){ticks.forEach(t=>{svg.appendChild(el('line',{x1:x0,x2:x1,y1:y(t),y2:y(t),stroke:css('--line'),'stroke-width':1}));svg.appendChild(el('text',{x:x0-8,y:y(t)+4,'text-anchor':'end'},t))})}
+const KZ=D.filter(r=>r.c==='Kazakhstan'),RU=D.filter(r=>r.c==='Russia');
+const col=c=>c==='Kazakhstan'?css('--s1'):css('--s2');
+
+function hist(){const W=900,H=340,m={l:46,r:12,t:22,b:46};const bins=[[1,5],[6,10],[11,15],[16,20],[21,25],[26,30],[31,35],[36,40]];
+  const f=bins.map(([a,b])=>D.filter(r=>r.r>=a&&r.r<=b).length);const {svg,hover}=mount('hist',W,H);
+  const y=v=>H-m.b-(v/60)*(H-m.t-m.b);yAxis(svg,[0,20,40,60],y,m.l,W-m.r);
+  const bw=(W-m.l-m.r)/bins.length;
+  bins.forEach(([a,b],i)=>{const x=m.l+i*bw+3,h=H-m.b-y(f[i]);const p=el('path',{d:`M${x},${H-m.b}v${-Math.max(h-4,0)}q0,-4 4,-4h${bw-14}q4,0 4,4v${Math.max(h-4,0)}z`,fill:css('--s1')});svg.appendChild(p);
+    hover(p,`<b>${a}–${b} points</b><br>${f[i]} users (${(f[i]/150*100).toFixed(1)}%)`);
+    svg.appendChild(el('text',{x:x+(bw-6)/2,y:y(f[i])-6,'text-anchor':'middle',class:'lab'},f[i]));
+    svg.appendChild(el('text',{x:x+(bw-6)/2,y:H-m.b+18,'text-anchor':'middle'},`${a}–${b}`))});
+  svg.appendChild(el('text',{x:(W+m.l)/2,y:H-6,'text-anchor':'middle'},'Rating points'));
+  svg.appendChild(el('text',{x:m.l-34,y:12},'Users'))}
+
+function strip(){const W=900,H=300,m={l:100,r:20,t:14,b:44};const {svg,hover}=mount('strip',W,H);const x=v=>m.l+(v/40)*(W-m.l-m.r);
+  [0,10,20,30,40].forEach(t=>{svg.appendChild(el('line',{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,stroke:css('--line')}));svg.appendChild(el('text',{x:x(t),y:H-m.b+18,'text-anchor':'middle'},t))});
+  svg.appendChild(el('text',{x:(W+m.l)/2,y:H-6,'text-anchor':'middle'},'Rating points'));
+  const rows=[['Kazakhstan',KZ,11.00,9.14,12.86],['Russia',RU,7.48,5.97,8.99]];const rh=(H-m.t-m.b)/2;
+  rows.forEach(([name,arr,mean,lo,hi],k)=>{const cy=m.t+rh*k+rh/2;svg.appendChild(el('text',{x:m.l-12,y:cy+4,'text-anchor':'end',class:'lab'},name));
+    const seen={};arr.forEach(r=>{const j=(seen[r.r]=(seen[r.r]||0)+1)-1;const off=(j%2?1:-1)*Math.ceil(j/2)*7;const c=el('circle',{cx:x(r.r),cy:cy+Math.max(-rh/2+6,Math.min(rh/2-6,off)),r:4.5,fill:col(name),stroke:css('--surface'),'stroke-width':1.5,'fill-opacity':.85});svg.appendChild(c);hover(c,`<b>${r.id}</b> · ${name}<br>${r.r} rating points`)});
+    const g=el('g');g.appendChild(el('line',{x1:x(lo),x2:x(hi),y1:cy,y2:cy,stroke:css('--text'),'stroke-width':3,'stroke-linecap':'round'}));g.appendChild(el('circle',{cx:x(mean),cy:cy,r:7,fill:css('--text'),stroke:css('--surface'),'stroke-width':2}));svg.appendChild(g);
+    hover(g,`<b>${name}: mean ${mean.toFixed(2)}</b><br>95% CI (${lo}; ${hi})`)})}
+
+function levels(){const W=900,H=320,m={l:46,r:12,t:22,b:36};const L=['Beginner','Intermediate','Advanced'];const {svg,hover}=mount('levels',W,H);
+  const y=v=>H-m.b-(v/50)*(H-m.t-m.b);yAxis(svg,[0,10,20,30,40,50],y,m.l,W-m.r);const gw=(W-m.l-m.r)/3,bw=90;
+  L.forEach((lv,i)=>{const cx=m.l+gw*i+gw/2;svg.appendChild(el('text',{x:cx,y:H-m.b+20,'text-anchor':'middle',class:'lab'},lv));
+    [['Kazakhstan',KZ],['Russia',RU]].forEach(([name,arr],k)=>{const v=arr.filter(r=>r.l===lv).length,x=cx+(k?2:-bw-2),h=H-m.b-y(v);
+      const p=el('path',{d:`M${x},${H-m.b}v${-Math.max(h-4,0)}q0,-4 4,-4h${bw-8}q4,0 4,4v${Math.max(h-4,0)}z`,fill:col(name)});svg.appendChild(p);hover(p,`<b>${name} · ${lv}</b><br>${v} of 75 users (${(v/75*100).toFixed(0)}%)`);
+      svg.appendChild(el('text',{x:x+bw/2,y:y(v)-6,'text-anchor':'middle',class:'lab'},v))})});
+  svg.appendChild(el('text',{x:m.l-34,y:12},'Users'))}
+
+function scatter(){const W=900,H=380,m={l:46,r:20,t:14,b:46};const {svg,hover}=mount('scatter',W,H);const x=v=>m.l+(v/10000)*(W-m.l-m.r),y=v=>H-m.b-(v/40)*(H-m.t-m.b);
+  yAxis(svg,[0,10,20,30,40],y,m.l,W-m.r);[0,2000,4000,6000,8000,10000].forEach(t=>svg.appendChild(el('text',{x:x(t),y:H-m.b+18,'text-anchor':'middle'},t.toLocaleString('en'))));
+  svg.appendChild(el('text',{x:(W+m.l)/2,y:H-6,'text-anchor':'middle'},'Fights won'));svg.appendChild(el('text',{x:m.l-34,y:10},'Rating'));
+  const n=D.length,mx=D.reduce((s,r)=>s+r.w,0)/n,my=D.reduce((s,r)=>s+r.r,0)/n;let sxy=0,sxx=0;D.forEach(r=>{sxy+=(r.w-mx)*(r.r-my);sxx+=(r.w-mx)**2});const b=sxy/sxx,a=my-b*mx;
+  svg.appendChild(el('line',{x1:x(0),y1:y(a),x2:x(10000),y2:y(a+b*10000),stroke:css('--text'),'stroke-width':2}));
+  D.forEach(r=>{const c=el('circle',{cx:x(r.w),cy:y(r.r),r:5,fill:col(r.c),stroke:css('--surface'),'stroke-width':1.5,'fill-opacity':.9});svg.appendChild(c);hover(c,`<b>${r.id}</b> · ${r.c}<br>${r.w.toLocaleString('en')} fights won · ${r.r} points`)})}
+
+function table(){let h='<table><tr><th>ID</th><th class="l">Country</th><th>Rating points</th><th class="l">Level</th><th>Fights won</th><th>Fights lost</th><th>Win share, %</th></tr>';
+  D.forEach(r=>h+=`<tr><td>${r.id}</td><td class="l">${r.c}</td><td>${r.r}</td><td class="l">${r.l}</td><td>${r.w}</td><td>${r.x}</td><td>${r.s.toFixed(1)}</td></tr>`);document.getElementById('datatable').innerHTML=h+'</table>'}
+function draw(){hist();strip();levels();scatter()}
+draw();table();matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+</script>
+</body>
+</html>
